@@ -10358,12 +10358,14 @@ mlan_status woal_register_cfg80211(moal_private *priv)
 	}
 #endif
 #if CFG80211_VERSION_CODE >= KERNEL_VERSION(3, 19, 0)
+#ifdef REGULATORY_IGNORE_STALE_KICKOFF
 	/*REGULATORY_IGNORE_STALE_KICKOFF: the regulatory core will _not_ make
 	 * sure all interfaces on this wiphy reside on allowed channels. If this
 	 * flag is not set, upon a regdomain change, the interfaces are given a
 	 * grace period (currently 60 seconds) to disconnect or move to an
 	 * allowed channel.*/
 	wiphy->regulatory_flags |= REGULATORY_IGNORE_STALE_KICKOFF;
+#endif
 #endif
 
 	memset(&priv->phandle->country_code, 0,
